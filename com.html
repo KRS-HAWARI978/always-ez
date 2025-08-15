@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kid's Reading Corner</title>
+    <!-- Use a fun, readable font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS for a modern, responsive design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fce4ec; /* A cheerful pinkish background */
+        }
+        /* Custom styles for hover effects and a more playful look */
+        .btn-main, .btn-story, .btn-back, .btn-choice {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .btn-main:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 16px rgba(0, 0, 0, 0.2);
+        }
+        .btn-story:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
+        }
+        .btn-back:hover {
+            transform: translateX(-5px);
+        }
+        .btn-choice:hover {
+            background-color: #ffe0b2; /* Lighter orange on hover */
+        }
+        .input-code {
+            border: 2px solid #ffcc80; /* A soft orange border */
+            background-color: #fff8e1; /* A creamy yellow background */
+            transition: border-color 0.3s ease;
+        }
+        .input-code:focus {
+            border-color: #ff9800; /* A brighter orange on focus */
+            outline: none;
+        }
+        /* Style for correct/incorrect feedback */
+        .feedback-correct { color: #2e7d32; font-weight: 700; }
+        .feedback-incorrect { color: #c62828; font-weight: 700; }
+    </style>
+</head>
+<body class="flex flex-col items-center p-4 min-h-screen">
+
+    <!-- Main Application Container -->
+    <div id="app-container" class="bg-white rounded-[40px] shadow-2xl w-full max-w-4xl p-8 md:p-12 my-8">
+
+        <!-- Header -->
+        <h1 class="text-4xl md:text-5xl font-bold text-center text-pink-600 mb-8 md:mb-12">📖 Reading Adventure! 🚀</h1>
+
+        <!-- --- Login View --- -->
+        <!-- This is the initial view that requires a security code. -->
+        <div id="login-view" class="view">
+            <h2 class="text-2xl font-semibold text-gray-700 text-center mb-6">Enter the secret code to begin your adventure!</h2>
+            <div class="flex flex-col items-center space-y-4">
+                <input type="password" id="secret-code" class="input-code w-full md:w-1/2 p-4 text-center rounded-2xl text-xl tracking-widest" placeholder="Code here">
+                <button onclick="checkCode()" class="btn-main bg-pink-500 hover:bg-pink-600 text-white font-bold py-4 px-8 rounded-full text-lg">Enter</button>
+                <div id="login-feedback" class="text-red-500 font-semibold text-sm mt-2"></div>
+            </div>
+        </div>
+
+        <!-- --- Home View --- -->
+        <!-- This is the view where the user chooses a grade level. -->
+        <div id="home-view" class="view hidden">
+            <h2 class="text-2xl font-semibold text-gray-700 text-center mb-6">Which grade are you in?</h2>
+            
+            <!-- Illustrations for the home view -->
+            <div class="flex justify-center items-center flex-wrap gap-4 mb-8">
+                <!-- Boy playing football -->
+                <div class="flex flex-col items-center text-center">
+                    <svg class="w-24 h-24 text-blue-500" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM12 4c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z" fill="#F44336"/>
+                        <circle cx="12" cy="12" r="5" fill="#FFC107"/>
+                        <path d="M12 11c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1zm0 2c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z" fill="#03A9F4"/>
+                        <path d="M15.41 10.59l-2.41 2.41-1.59-1.59-1.41 1.41 3 3 4.41-4.41zM18.71 5.29l-3 3-1.41-1.41 3-3 1.41 1.41z" fill="#4CAF50"/>
+                        <path d="M9.29 18.71l-3-3-1.41 1.41 3 3 1.41-1.41z" fill="#9C27B0"/>
+                        <path d="M5.29 10.59l-1.41-1.41-3 3 1.41 1.41 3-3z" fill="#FF9800"/>
+                        <path d="M18.71 13.41l-1.41 1.41 3 3 1.41-1.41-3-3z" fill="#3F51B5"/>
+                    </svg>
+                    <span class="mt-2 text-gray-700">Playing Soccer</span>
+                </div>
+                
+                <!-- Boy playing video games -->
+                <div class="flex flex-col items-center text-center">
+                    <svg class="w-24 h-24 text-green-500" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-2 10H5V8h14v8z" fill="#4CAF50"/>
+                        <path d="M9 10h2v2H9zM13 10h2v2h-2zM15 13h2v2h-2zM9 13h2v2H9z" fill="#FFC107"/>
+                        <circle cx="17.5" cy="12" r="1.5" fill="#F44336"/>
+                        <path d="M6 11h-1v2h1v-2zM7 12h1v-2h-1zM5 14h1v-1h-1zM6 13h1v-1h-1z" fill="#FF9800"/>
+                        <path d="M8 10c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1zm6 0c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z" fill="#2196F3"/>
+                    </svg>
+                    <span class="mt-2 text-gray-700">Playing Video Games</span>
+                </div>
+                
+                <!-- Girl playing with teddy bear -->
+                <div class="flex flex-col items-center text-center">
+                    <svg class="w-24 h-24 text-purple-500" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" fill="#E91E63"/>
+                        <path d="M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z" fill="#FFC107"/>
+                        <path d="M12 11c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1zm0 2c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z" fill="#4CAF50"/>
+                        <path d="M15.41 10.59l-2.41 2.41-1.59-1.59-1.41 1.41 3 3 4.41-4.41zM18.71 5.29l-3 3-1.41-1.41 3-3 1.41 1.41z" fill="#9C27B0"/>
+                        <path d="M9.29 18.71l-3-3-1.41 1.41 3 3 1.41-1.41z" fill="#FF5722"/>
+                        <path d="M5.29 10.59l-1.41-1.41-3 3 1.41 1.41 3-3z" fill="#2196F3"/>
+                    </svg>
+                    <span class="mt-2 text-gray-700">Playing with a Teddy Bear</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <button onclick="renderStoryList('grade1')" class="btn-main bg-blue-500 text-white font-bold py-8 px-4 rounded-3xl text-2xl">Grade 1</button>
+                <button onclick="renderStoryList('grade2')" class="btn-main bg-green-500 text-white font-bold py-8 px-4 rounded-3xl text-2xl">Grade 2</button>
+                <button onclick="renderStoryList('grade3')" class="btn-main bg-purple-500 text-white font-bold py-8 px-4 rounded-3xl text-2xl">Grade 3</button>
+                <button onclick="renderStoryList('grade4')" class="btn-main bg-red-500 text-white font-bold py-8 px-4 rounded-3xl text-2xl">Grade 4</button>
+            </div>
+        </div>
+
+        <!-- --- Story List View --- -->
+        <!-- This view will show the stories for a selected grade. It's hidden initially. -->
+        <div id="story-list-view" class="view hidden">
+            <div class="flex items-center justify-between mb-6">
+                <button onclick="showView('home-view')" class="btn-back text-blue-500 hover:text-blue-700 font-semibold flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" /></svg>
+                    Back
+                </button>
+                <h2 id="story-list-title" class="text-2xl font-bold text-gray-800 flex-grow text-center">Grade Stories</h2>
+            </div>
+            <div id="stories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Story buttons will be dynamically added here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- --- Story & Quiz View --- -->
+        <!-- This view displays the story and the quiz questions. It's hidden initially. -->
+        <div id="story-view" class="view hidden">
+            <div class="flex items-center justify-between mb-6">
+                <button onclick="showView('story-list-view')" class="btn-back text-blue-500 hover:text-blue-700 font-semibold flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" /></svg>
+                    Back to Stories
+                </button>
+            </div>
+            <h2 id="story-title" class="text-3xl font-bold text-pink-700 mb-4 text-center"></h2>
+            <div id="story-text" class="bg-gray-100 p-6 rounded-3xl shadow-inner mb-8 leading-relaxed text-gray-700">
+                <!-- Story text will be dynamically added here -->
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Questions</h3>
+            <div id="quiz-questions" class="space-y-6">
+                <!-- Quiz questions will be dynamically added here -->
+            </div>
+            <div class="flex justify-center mt-8">
+                <button onclick="checkAnswers()" class="px-8 py-3 bg-pink-600 text-white font-bold rounded-full shadow-lg hover:bg-pink-700 transition-colors">Submit Answers</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Security code for access
+        const SECURITY_CODE = "1739";
+
+        // Data structure for all stories and questions
+        // Note: Questions now have a 'type' property to distinguish between text-based and multiple-choice questions.
+        // Multiple-choice questions also have an 'options' array.
+        const storiesData = {
+            grade1: [
+                {
+                    title: "The Little Red Ball",
+                    text: "Timmy has a little red ball. He loves to play with it. He can bounce the ball high. He can roll the ball fast. His dog, Spot, likes the ball too. Spot chases it all day long. Timmy and Spot are good friends and have fun together. They play in the big green park every afternoon. The sun is always shining when they play. One day, the ball bounced into a bush. Timmy and Spot worked together to get it back. Timmy used a stick and Spot used his nose to push it out. They were a great team! Timmy's mom watched them from a bench and smiled. She was happy they were playing so nicely. They played until the sun went down and it was time for dinner.",
+                    questions: [
+                        { type: "multiple-choice", q: "What color is Timmy's ball?", a: "red", options: ["yellow", "blue", "red", "green"] },
+                        { type: "text", q: "What is the dog's name?", a: "Spot" },
+                        { type: "multiple-choice", q: "Where do they play?", a: "in the park", options: ["in the park", "at school", "at home", "in the street"] },
+                        { type: "text", q: "What does Timmy do with the ball?", a: "bounce it high and roll it fast" },
+                        { type: "multiple-choice", q: "What did Timmy and Spot do when the ball bounced into a bush?", a: "They worked together to get it back", options: ["They cried", "They worked together to get it back", "They went home", "They asked for help"] },
+                        { type: "text", q: "How did Timmy get the ball?", a: "He used a stick" },
+                        { type: "multiple-choice", q: "Who watched them from a bench?", a: "Timmy's mom", options: ["His dad", "A neighbor", "Timmy's mom", "The mailman"] },
+                        { type: "text", q: "What time of day do they play?", a: "every afternoon" }
+                    ]
+                },
+                {
+                    title: "The Talking Bird",
+                    text: "Lily had a pet bird named Pip. Pip was not like other birds. He could talk! Every morning, Lily would say, 'Good morning, Pip!' And Pip would say, 'Good morning, Lily!' One day, Lily's friend Sam came to visit. Sam did not know Pip could talk. Lily said, 'Hello, Sam!' and then Pip chirped, 'Hello, Sam!' Sam was very surprised. He laughed and said, 'Wow, that's a cool bird!' Pip was happy to have a new friend.",
+                    questions: [
+                        { type: "multiple-choice", q: "What is the girl's name?", a: "Lily", options: ["Sally", "Lily", "Anna", "Mia"] },
+                        { type: "text", q: "What is the bird's name?", a: "Pip" },
+                        { type: "multiple-choice", q: "What could the bird do that other birds could not?", a: "He could talk", options: ["He could fly fast", "He could sing", "He could talk", "He could fetch a ball"] },
+                        { type: "text", q: "What did Lily say to Pip every morning?", a: "Good morning, Pip!" },
+                        { type: "multiple-choice", q: "Who came to visit Lily one day?", a: "her friend Sam", options: ["her friend Sam", "her grandpa", "her cousin", "her brother"] },
+                        { type: "text", q: "What did Pip say to Sam?", a: "Hello, Sam!" },
+                        { type: "multiple-choice", q: "How did Sam feel when the bird talked?", a: "surprised", options: ["angry", "sad", "surprised", "bored"] },
+                        { type: "text", q: "How did Pip feel about having a new friend?", a: "happy" }
+                    ]
+                },
+                {
+                    title: "The Bear Who Lost His Honey",
+                    text: "Once there was a big, friendly bear named Barney. Barney loved honey more than anything. He had a big jar of honey, but one day he couldn't find it. He looked under the rock, behind the big tree, and even in the river. He asked his friends, the rabbit and the squirrel, but they hadn't seen it. Finally, he saw a trail of sticky honey drops leading to his own cave. His little cub, Ben, was eating the honey. Barney wasn't mad, he just laughed and shared the honey with Ben.",
+                    questions: [
+                        { type: "multiple-choice", q: "What was the bear's name?", a: "Barney", options: ["Ben", "Barney", "Buster", "Bruno"] },
+                        { type: "text", q: "What did Barney love most?", a: "honey" },
+                        { type: "multiple-choice", q: "What did Barney lose?", a: "a big jar of honey", options: ["his favorite rock", "a big jar of honey", "his friend the rabbit", "his cave"] },
+                        { type: "text", q: "Who did he ask for help?", a: "the rabbit and the squirrel" },
+                        { type: "multiple-choice", q: "What led him to the honey?", a: "a trail of sticky honey drops", options: ["a sign", "his friends", "a trail of sticky honey drops", "the sound of Ben laughing"] },
+                        { type: "text", q: "Who was eating the honey?", a: "his cub, Ben" },
+                        { type: "multiple-choice", q: "How did Barney feel when he found out?", a: "He laughed", options: ["He was mad", "He cried", "He laughed", "He was scared"] },
+                        { type: "text", q: "What did Barney do with the honey?", a: "He shared it with Ben" }
+                    ]
+                },
+                {
+                    title: "The Little Blue Car",
+                    text: "Leo had a toy car. It was little and blue. The car had four round wheels and a shiny top. Leo loved to race it on the floor. Vroom, vroom! He would say as it went fast. He made a track with his blocks. He drove the blue car through the track. His sister, Mia, watched him play. She clapped when the car made it to the end of the track. Leo was happy to share his new car with Mia, and they both played together until it was time for bed.",
+                    questions: [
+                        { type: "multiple-choice", q: "What color was Leo's car?", a: "blue", options: ["red", "green", "blue", "yellow"] },
+                        { type: "text", q: "What did Leo say when he raced the car?", a: "Vroom, vroom!" },
+                        { type: "multiple-choice", q: "What did Leo use to make a track?", a: "blocks", options: ["pillows", "books", "blocks", "toy trains"] },
+                        { type: "text", q: "Who watched Leo play?", a: "his sister, Mia" },
+                        { type: "multiple-choice", q: "What did Mia do when the car finished the track?", a: "she clapped", options: ["she cried", "she clapped", "she ran away", "she fell asleep"] },
+                        { type: "text", q: "What did the car have on it?", a: "four round wheels and a shiny top" },
+                        { type: "multiple-choice", q: "How did Leo feel about sharing his car?", a: "happy", options: ["sad", "angry", "bored", "happy"] },
+                        { type: "text", q: "When did they stop playing?", a: "when it was time for bed" }
+                    ]
+                },
+                {
+                    title: "The Hungry Cat",
+                    text: "Mittens was a fluffy white cat. He lived in a warm house. One morning, Mittens was very hungry. He meowed loudly at his owner, a boy named Alex. Alex was in the kitchen eating toast. Mittens rubbed against Alex's leg, hoping for a treat. Alex saw Mittens and smiled. He poured some yummy cat food into Mittens' bowl. Mittens purred happily as he ate his breakfast. He loved his home and his friendly owner, Alex. He took a long nap after his meal. He dreamed of more yummy food.",
+                    questions: [
+                        { type: "multiple-choice", q: "What kind of animal was Mittens?", a: "a cat", options: ["a dog", "a rabbit", "a cat", "a bird"] },
+                        { type: "text", q: "What color was Mittens?", a: "white" },
+                        { type: "multiple-choice", q: "What was Alex eating?", a: "toast", options: ["cereal", "toast", "pancakes", "waffles"] },
+                        { type: "text", q: "What did Mittens do to get food?", a: "He meowed and rubbed against Alex's leg" },
+                        { type: "multiple-choice", q: "What did Alex give Mittens?", a: "yummy cat food", options: ["a fish", "yummy cat food", "a bone", "some toast"] },
+                        { type: "text", q: "What sound did Mittens make when he ate?", a: "purred" },
+                        { type: "multiple-choice", q: "What did Mittens do after he ate?", a: "He took a long nap", options: ["He went outside", "He took a long nap", "He played with a toy", "He went for a walk"] },
+                        { type: "text", q: "Who was Mittens' owner?", a: "Alex" }
+                    ]
+                }
+            ],
+            grade2: [
+                {
+                    title: "The Busy Bee",
+                    text: "A little bee named Buzz flew out of his hive. He was looking for bright flowers. He saw a big red poppy and a yellow daffodil. He drank nectar from each one. He then flew back to the hive, carrying pollen on his fuzzy legs. His job was to help make honey for the queen and all the other bees. Buzz was very careful to visit many different flowers to make sure the honey was sweet and delicious. He worked all day long, from morning until the sun began to set. He loved his job and knew that every bee in the hive depended on him. He was proud to be a hard worker.",
+                    questions: [
+                        { type: "multiple-choice", q: "What was the bee's name?", a: "Buzz", options: ["Buzzy", "Ben", "Buzz", "Billy"] },
+                        { type: "text", q: "What was Buzz looking for?", a: "bright flowers" },
+                        { type: "multiple-choice", q: "What did he drink from the flowers?", a: "nectar", options: ["water", "juice", "honey", "nectar"] },
+                        { type: "text", q: "What did his job help make?", a: "honey" },
+                        { type: "multiple-choice", q: "Who was the honey for?", a: "the queen and all the other bees", options: ["the queen and all the other bees", "the bears", "the farmer", "the forest animals"] },
+                        { type: "text", q: "How long did Buzz work?", a: "all day long" },
+                        { type: "multiple-choice", q: "How did Buzz feel about his job?", a: "He loved it and was proud to be a hard worker", options: ["He was sad and tired", "He loved it and was proud to be a hard worker", "He wanted a new job", "He didn't care"] },
+                        { type: "text", q: "Where did Buzz fly back to?", a: "his hive" }
+                    ]
+                },
+                {
+                    title: "The Curious Fox",
+                    text: "Ferdinand the fox was known for being curious. He lived in a burrow at the edge of a great forest. One sunny morning, he decided to explore a part of the forest he had never seen before. He found a shimmering waterfall and a cluster of glowing mushrooms. He met an old owl named Oliver, who told him stories of the forest. Ferdinand learned that the world was full of amazing things if you were brave enough to look for them. He went home feeling much wiser, and promised to tell all his friends about his adventure and about the wise old owl.",
+                    questions: [
+                        { type: "multiple-choice", q: "What was the fox's name?", a: "Ferdinand", options: ["Fin", "Fred", "Oliver", "Ferdinand"] },
+                        { type: "text", q: "What was Ferdinand known for?", a: "being curious" },
+                        { type: "multiple-choice", q: "Where did Ferdinand live?", a: "in a burrow at the edge of a great forest", options: ["in a big city", "in a burrow at the edge of a great forest", "in a treehouse", "by a river"] },
+                        { type: "text", q: "What did he find on his adventure?", a: "a shimmering waterfall and glowing mushrooms" },
+                        { type: "multiple-choice", q: "Who did he meet?", a: "an old owl named Oliver", options: ["a big bear", "a friendly rabbit", "an old owl named Oliver", "a wise old man"] },
+                        { type: "text", q: "What did the owl do?", a: "told him stories of the forest" },
+                        { type: "multiple-choice", q: "How did he feel when he went home?", a: "wiser", options: ["tired", "wiser", "hungry", "scared"] },
+                        { type: "text", q: "What did Ferdinand promise to do?", a: "tell his friends about his adventure" }
+                    ]
+                },
+                {
+                    title: "The Magical Treehouse",
+                    text: "Leo and his sister Maya built a treehouse in their backyard. But this was no ordinary treehouse. It was magical! When they climbed inside, they could wish for anything and it would appear. One day, Leo wished for a giant chocolate cake. Poof! A huge cake appeared. Maya wished for a puppy, and a small, fluffy dog was there. The children decided the best thing to wish for was a giant slide that went from the treehouse all the way to the ground. They spent the rest of the afternoon sliding and laughing. They made a promise to only use the magic for fun things.",
+                    questions: [
+                        { type: "multiple-choice", q: "Who built the treehouse?", a: "Leo and his sister Maya", options: ["Leo and his friend", "Leo and his sister Maya", "Maya and her friend", "their dad"] },
+                        { type: "text", q: "Where did they build the treehouse?", a: "in their backyard" },
+                        { type: "multiple-choice", q: "What was special about the treehouse?", a: "It was magical and could grant wishes", options: ["It was very big", "It was painted red", "It was magical and could grant wishes", "It was a secret clubhouse"] },
+                        { type: "text", q: "What did Leo wish for first?", a: "a giant chocolate cake" },
+                        { type: "multiple-choice", q: "What did they decide was the best thing to wish for?", a: "a giant slide", options: ["a new car", "a giant slide", "a big pile of money", "a video game"] },
+                        { type: "text", q: "What did they spend the rest of the afternoon doing?", a: "sliding and laughing" },
+                        { type: "multiple-choice", q: "What did they promise to do?", a: "only use the magic for fun things", options: ["wish for more things", "tell all their friends", "only use the magic for fun things", "never go in the treehouse again"] },
+                        { type: "text", q: "What kind of dog did Maya wish for?", a: "a small, fluffy dog" }
+                    ]
+                },
+                {
+                    title: "The Friendly Dragon",
+                    text: "In a cave high on a mountain lived a dragon named Sparky. Sparky was a friendly dragon, but people were scared of him because he was a dragon. One day, a little boy named Finn got lost on the mountain. He was crying and scared. Sparky saw him and gently flew down. He used his warm breath not to burn things, but to warm the boy up. Sparky took Finn on his back and flew him safely back to his village. The people in the village were amazed. They realized Sparky was not scary at all. From that day on, Sparky was the village's friend and protector.",
+                    questions: [
+                        { type: "multiple-choice", q: "What was the dragon's name?", a: "Sparky", options: ["Fin", "Sparky", "Bartholomew", "Fred"] },
+                        { type: "text", q: "Where did Sparky live?", a: "in a cave high on a mountain" },
+                        { type: "multiple-choice", q: "Why were people scared of him?", a: "because he was a dragon", options: ["because he was mean", "because he was so big", "because he was a dragon", "because he was grumpy"] },
+                        { type: "text", q: "Who got lost on the mountain?", a: "a little boy named Finn" },
+                        { type: "multiple-choice", q: "What did Sparky use his breath for?", a: "to warm the boy up", options: ["to burn things", "to cook food", "to warm the boy up", "to melt snow"] },
+                        { type: "text", q: "How did Sparky get Finn back to the village?", a: "He flew him on his back" },
+                        { type: "multiple-choice", q: "How did the people in the village feel about Sparky at the end?", a: "They were amazed and realized he was not scary", options: ["They were still scared", "They were mad at him", "They were amazed and realized he was not scary", "They wanted to chase him away"] },
+                        { type: "text", q: "What did Sparky become for the village?", a: "their friend and protector" }
+                    ]
+                },
+                {
+                    title: "The Big Green Tractor",
+                    text: "Farmer John had a big green tractor. He used it every day to work on his farm. The tractor helped him plant corn, harvest wheat, and pull heavy carts. One day, the tractor's engine made a strange noise. 'Uh-oh,' said Farmer John. He looked at the engine and saw a small wire was loose. He got out his tools and fixed the wire. The tractor started right up, making a happy rumbling sound. Farmer John patted the tractor and said, 'You're my best helper, old friend.'",
+                    questions: [
+                        { type: "multiple-choice", q: "What kind of machine did Farmer John have?", a: "a big green tractor", options: ["a small red car", "a big green tractor", "a yellow bulldozer", "a blue truck"] },
+                        { type: "text", q: "What color was the tractor?", a: "green" },
+                        { type: "multiple-choice", q: "What did the tractor help him do?", a: "plant corn, harvest wheat, and pull heavy carts", options: ["drive to town", "plant corn, harvest wheat, and pull heavy carts", "carry animals", "cut grass"] },
+                        { type: "text", q: "What happened to the tractor one day?", a: "The engine made a strange noise" },
+                        { type: "multiple-choice", q: "What was wrong with the tractor?", a: "a small wire was loose", options: ["it had a flat tire", "it ran out of gas", "a small wire was loose", "the lights didn't work"] },
+                        { type: "text", q: "How did Farmer John fix the tractor?", a: "He got out his tools and fixed the wire" },
+                        { type: "multiple-choice", q: "What sound did the tractor make after it was fixed?", a: "a happy rumbling sound", options: ["a sad sputtering sound", "a loud booming noise", "a happy rumbling sound", "it was silent"] },
+                        { type: "text", q: "What did Farmer John call the tractor?", a: "his best helper, old friend" }
+                    ]
+                }
+            ],
+            grade3: [
+                {
+                    title: "The Secret of the Old Lighthouse",
+                    text: "For generations, the old lighthouse at the edge of the town was a mystery. It had not been used in fifty years, and no one knew why. A young girl named Chloe, who loved history, decided to find out the secret. She carefully climbed the spiral staircase to the top. Inside, she found a dusty logbook. The last entry was from her great-grandfather, a lighthouse keeper. He had written that the light had stopped working because a vital crystal had cracked. He never had the money to replace it. Chloe, being good at science, knew she could make a new crystal. She did, and the light shined brightly once again, revealing a message of hope in the night.",
+                    questions: [
+                        { type: "multiple-choice", q: "What was mysterious about the lighthouse?", a: "It had not been used in fifty years and no one knew why", options: ["It had a ghost", "It was too tall", "It made strange noises", "It had not been used in fifty years and no one knew why"] },
+                        { type: "text", q: "Who decided to find out the secret?", a: "a young girl named Chloe" },
+                        { type: "multiple-choice", q: "What did Chloe find at the top of the lighthouse?", a: "a dusty logbook", options: ["a big treasure chest", "a dusty logbook", "an old key", "a map"] },
+                        { type: "text", q: "Who was the last lighthouse keeper?", a: "her great-grandfather" },
+                        { type: "multiple-choice", q: "Why did the light stop working?", a: "a vital crystal had cracked", options: ["a vital crystal had cracked", "it ran out of power", "someone turned it off", "a bird built a nest on it"] },
+                        { type: "text", q: "What did Chloe do to fix the light?", a: "She made a new crystal" },
+                        { type: "multiple-choice", q: "What did the light reveal?", a: "a message of hope", options: ["a hidden map", "a message of hope", "a scary shadow", "a lost ship"] },
+                        { type: "text", q: "What part of the lighthouse did she climb?", a: "the spiral staircase" }
+                    ]
+                },
+                {
+                    title: "The Whispering Woods",
+                    text: "Deep within the forest, there was a section of trees called the Whispering Woods. The wind would rustle through the leaves in a way that sounded like people talking. No one knew what the trees were saying until a boy named Jack, who was an artist, started drawing pictures of the patterns he saw in the leaves. He realized the patterns were a secret language. The trees were telling stories about the animals and plants in the forest. He translated the stories into drawings and shared them with the town. Now everyone could understand the Whispering Woods, and they all learned to take better care of the forest.",
+                    questions: [
+                        { type: "multiple-choice", q: "What was special about the Whispering Woods?", a: "The wind rustled the leaves like people talking", options: ["The wind rustled the leaves like people talking", "It was filled with talking animals", "It was a dark and scary place", "It was always quiet"] },
+                        { type: "text", q: "What was the boy's name?", a: "Jack" },
+                        { type: "multiple-choice", q: "What did Jack realize the patterns were?", a: "a secret language", options: ["just random shapes", "a secret language", "a drawing of animals", "a map of the forest"] },
+                        { type: "text", q: "What were the trees' stories about?", a: "the animals and plants in the forest" },
+                        { type: "multiple-choice", q: "What did Jack do with the stories?", a: "He translated them into drawings", options: ["He wrote them down in a book", "He told his friends", "He kept them secret", "He translated them into drawings"] },
+                        { type: "text", q: "What did the people in the town learn to do?", a: "to take better care of the forest" },
+                        { type: "multiple-choice", q: "What was Jack's skill?", a: "He was an artist", options: ["He was a singer", "He was a writer", "He was an artist", "He was a dancer"] },
+                        { type: "text", q: "What part of the forest had the special trees?", a: "a section of trees deep within the forest" }
+                    ]
+                },
+                {
+                    title: "The Magical Compass",
+                    text: "Elara was a young explorer with a magical compass. It didn't point north; it pointed to whatever you wanted most. Elara's biggest wish was to find the Lost City of Gold. She held the compass and whispered, 'Show me the way.' The compass needle spun and pointed to a dense jungle. She followed it for weeks, facing giant spiders and fast-flowing rivers. One day, the needle stopped. There was no city, but there was a wise old monkey who guarded a treasure chest filled with ancient books. The compass hadn't found gold, but it had found something more valuable: knowledge. Elara realized that learning was the greatest adventure of all.",
+                    questions: [
+                        { type: "multiple-choice", q: "What was Elara's special object?", a: "a magical compass", options: ["a magical map", "a magical key", "a magical compass", "a magical sword"] },
+                        { type: "text", q: "What was unique about the compass?", a: "It pointed to whatever you wanted most" },
+                        { type: "multiple-choice", q: "What was Elara's biggest wish?", a: "to find the Lost City of Gold", options: ["to find a magical kingdom", "to find the Lost City of Gold", "to meet a fairy", "to become a queen"] },
+                        { type: "text", q: "What challenges did Elara face?", a: "giant spiders and fast-flowing rivers" },
+                        { type: "multiple-choice", q: "What was at the end of her journey?", a: "a wise old monkey and a treasure chest filled with ancient books", options: ["the Lost City of Gold", "a fierce dragon", "a wise old monkey and a treasure chest filled with ancient books", "an empty cave"] },
+                        { type: "text", q: "What did Elara realize was more valuable than gold?", a: "knowledge" },
+                        { type: "multiple-choice", q: "What was the greatest adventure for Elara?", a: "learning", options: ["finding treasure", "fighting monsters", "learning", "climbing mountains"] },
+                        { type: "text", q: "What was the wise old monkey guarding?", a: "a treasure chest filled with ancient books" }
+                    ]
+                },
+                {
+                    title: "The Flying Bicycle",
+                    text: "Tom loved to ride his bicycle, but he always dreamed of flying. One day, while fixing his bike, he found a strange old spring. When he put it on his bike, the bike started to glow. The next time he rode it, he pushed the pedals hard and the bike lifted off the ground! He was flying! He flew over his town, over the river, and all the way to the mountains. He saw the world from a new perspective and realized how small his problems were. When he returned home, he kept his flying bike a secret, but he never forgot the feeling of freedom and the joy of seeing the world from the sky.",
+                    questions: [
+                        { type: "multiple-choice", q: "What was Tom's dream?", a: "to fly", options: ["to be a fast runner", "to fly", "to be a hero", "to find a hidden treasure"] },
+                        { type: "text", q: "What did he find while fixing his bike?", a: "a strange old spring" },
+                        { type: "multiple-choice", q: "What did the spring do to the bike?", a: "it made it glow and able to fly", options: ["it made it very fast", "it made it glow and able to fly", "it made it a different color", "it made it noisy"] },
+                        { type: "text", q: "How did Tom make the bike fly?", a: "he pushed the pedals hard" },
+                        { type: "multiple-choice", q: "Where did he fly?", a: "over his town, the river, and the mountains", options: ["to a different country", "to the moon", "over his town, the river, and the mountains", "around his house"] },
+                        { type: "text", q: "What did he realize from flying?", a: "how small his problems were" },
+                        { type: "multiple-choice", q: "What did he do with the bike when he got home?", a: "he kept it a secret", options: ["he showed everyone", "he kept it a secret", "he sold it", "he broke it"] },
+                        { type: "text", q: "What did he never forget?", a: "the feeling of freedom and the joy of seeing the world from the sky" }
+                    ]
+                },
+                {
+                    title: "The Star Who Fell to Earth",
+                    text: "A small star named Stella fell from the sky and landed in a little girl's garden. The girl, named Lucy, found Stella, who was now just a small glowing rock. Stella was sad because she missed her home in the sky. Lucy promised to help her get back. She built a giant slingshot with a rubber band and two tree branches. She put Stella in the slingshot and aimed for the moon. She launched Stella, and the star shot back up into the sky, where she shone brighter than ever before. Every night, Lucy would look up and wave at Stella, and Stella would twinkle a little brighter just for her.",
+                    questions: [
+                        { type: "multiple-choice", q: "What was the star's name?", a: "Stella", options: ["Lucy", "Luna", "Stella", "Starlight"] },
+                        { type: "text", q: "Where did the star fall?", a: "in a little girl's garden" },
+                        { type: "multiple-choice", q: "How did Stella look on Earth?", a: "like a small glowing rock", options: ["like a shiny diamond", "like a small glowing rock", "like a piece of glass", "like a big stone"] },
+                        { type: "text", q: "Why was Stella sad?", a: "she missed her home in the sky" },
+                        { type: "multiple-choice", q: "What did Lucy promise to do?", a: "help her get back", options: ["keep her as a pet", "help her get back", "show her to her friends", "put her in a jar"] },
+                        { type: "text", q: "How did Lucy launch Stella back to the sky?", a: "She built a giant slingshot" },
+                        { type: "multiple-choice", q: "What did Stella do after she was launched?", a: "she shone brighter than ever before", options: ["she flew to the sun", "she shone brighter than ever before", "she landed on the moon", "she became a shooting star"] },
+                        { type: "text", q: "What did Lucy do every night?", a: "look up and wave at Stella" }
+                    ]
+                },
+            ],
+            grade4: [
+                {
+                    title: "The Legend of the Sunken City",
+                    text: "Captain Elias, a seasoned sailor, spent his life searching for the fabled sunken city of Atlantis. Many called him a fool, but he believed in the old maps and legends. One day, a violent storm hit his ship, and he was thrown overboard. As he sank into the deep, he saw a glimmer of light. It was Atlantis! But it was not a city of gold; it was a city of ancient coral and shimmering fish, a peaceful home for a thriving ecosystem. Elias realized the true treasure was not wealth, but the preservation of the ocean's natural beauty. He was rescued, and from that day on, he became a protector of the seas, telling all who would listen about the real treasure of the deep.",
+                    questions: [
+                        { type: "multiple-choice", q: "What was Captain Elias searching for?", a: "the fabled sunken city of Atlantis", options: ["a new continent", "a secret treasure map", "the fabled sunken city of Atlantis", "a new species of fish"] },
+                        { type: "text", q: "Why did people call him a fool?", a: "because he believed in old maps and legends" },
+                        { type: "multiple-choice", q: "What happened during a violent storm?", a: "he was thrown overboard", options: ["his ship sank", "he was rescued", "he was thrown overboard", "he found a treasure chest"] },
+                        { type: "text", q: "What was Atlantis truly like?", a: "a city of ancient coral and shimmering fish" },
+                        { type: "multiple-choice", q: "What was the true treasure?", a: "the preservation of the ocean's natural beauty", options: ["a chest of gold coins", "a magic pearl", "the preservation of the ocean's natural beauty", "ancient books"] },
+                        { type: "text", q: "What did Elias become after he was rescued?", a: "a protector of the seas" },
+                        { type: "multiple-choice", q: "What was a thriving ecosystem in the story?", a: "Atlantis", options: ["the forest", "the town", "Atlantis", "the desert"] },
+                        { type: "text", q: "What was the city of Atlantis not made of?", a: "gold" }
+                    ]
+                },
+                {
+                    title: "The Time-Traveling Pocket Watch",
+                    text: "A young inventor named Clara inherited her great-grandfather's workshop. Inside, she found a strange pocket watch. When she wound it, she didn't just hear a tick; she felt a pull. The watch was a time-travel device. Clara decided to travel back in time to meet her great-grandfather. She found him as a young man, struggling with his first invention. Clara, without revealing her identity, helped him solve the problem. She learned that every invention, every discovery, was a result of many small steps and a great deal of perseverance. When she returned, she felt a new connection to her family and a deep respect for the hard work of the past.",
+                    questions: [
+                        { type: "multiple-choice", q: "What was the name of the young inventor?", a: "Clara", options: ["Clara", "Sarah", "Emily", "Jane"] },
+                        { type: "text", q: "What did she inherit?", a: "her great-grandfather's workshop" },
+                        { type: "multiple-choice", q: "What special item did she find?", a: "a strange pocket watch", options: ["a golden key", "a strange pocket watch", "an old book", "a magic wand"] },
+                        { type: "text", q: "What was the pocket watch's function?", a: "It was a time-travel device" },
+                        { type: "multiple-choice", q: "What did Clara help him do?", a: "solve the problem", options: ["fix a broken clock", "find a lost tool", "build a new house", "solve the problem"] },
+                        { type: "text", q: "What did Clara learn from her journey?", a: "that every invention was a result of many small steps and perseverance" },
+                        { type: "multiple-choice", q: "What new feeling did she have when she returned?", a: "a new connection to her family and respect for the hard work of the past", options: ["a feeling of loneliness", "a feeling of fear", "a feeling of anger", "a new connection to her family and respect for the hard work of the past"] },
+                        { type: "text", q: "What was her great-grandfather doing when she met him?", a: "struggling with his first invention" }
+                    ]
+                },
+                {
+                    title: "The Boy Who Painted with Light",
+                    text: "In a world without color, a boy named Leo had a secret talent: he could paint with light. He would use a special brush made of moonlight to draw pictures on the ground. The pictures, made of light, would glow for a short time before fading away. One day, a group of scientists saw his glowing pictures and were amazed. They asked him to help them. Together, they figured out how to make his light paintings permanent. With Leo's help, the world was filled with beautiful colors, bringing joy to everyone. Leo proved that art could come from the most unexpected places and change the world.",
+                    questions: [
+                        { type: "multiple-choice", q: "In what kind of world did the story take place?", a: "a world without color", options: ["a world of just black and white", "a world with no people", "a world without color", "a world of sadness"] },
+                        { type: "text", q: "What was the boy's name?", a: "Leo" },
+                        { type: "multiple-choice", q: "What was Leo's secret talent?", a: "he could paint with light", options: ["he could sing beautifully", "he could paint with light", "he could run very fast", "he could talk to animals"] },
+                        { type: "text", q: "What was his special brush made of?", a: "moonlight" },
+                        { type: "multiple-choice", q: "What would happen to his pictures?", a: "they would glow for a short time before fading away", options: ["they would turn into real objects", "they would last forever", "they would glow for a short time before fading away", "they would disappear instantly"] },
+                        { type: "text", q: "What did the scientists help Leo do?", a: "figure out how to make his paintings permanent" },
+                        { type: "multiple-choice", q: "What was the result of Leo's help?", a: "the world was filled with beautiful colors", options: ["he became famous", "the world was filled with beautiful colors", "the world became brighter", "everyone was happy"] },
+                        { type: "text", q: "What did Leo prove with his art?", a: "that art could come from the most unexpected places and change the world" }
+                    ]
+                },
+                {
+                    title: "The Ghost of the Library",
+                    text: "Every night, the town library would make strange noises. Books would fall from shelves, and papers would rustle. The townspeople were convinced it was a ghost. But it was not a ghost; it was the spirit of an old librarian named Mrs. Gable. She had loved the library so much that she couldn't leave. A new librarian, a woman named Ms. Finch, was not afraid. She left a note on the main desk: 'What are you looking for?' The next morning, she found a book about local history left on her desk. Mrs. Gable wasn't causing trouble; she was trying to help people find the stories they needed. Ms. Finch realized that the library was not just a place for books but a place where stories, even the silent ones, lived on.",
+                    questions: [
+                        { type: "multiple-choice", q: "What would the library do every night?", a: "make strange noises", options: ["make strange noises", "close early", "play music", "light up"] },
+                        { type: "text", q: "What did the townspeople think was happening?", a: "They were convinced it was a ghost" },
+                        { type: "multiple-choice", q: "Who was the spirit in the library?", a: "an old librarian named Mrs. Gable", options: ["a lost student", "an old librarian named Mrs. Gable", "a tired janitor", "a mischievous spirit"] },
+                        { type: "text", q: "Why couldn't Mrs. Gable leave?", a: "She had loved the library so much" },
+                        { type: "multiple-choice", q: "What did the new librarian do?", a: "She left a note on the main desk", options: ["She ran away", "She called the police", "She left a note on the main desk", "She shouted at the ghost"] },
+                        { type: "text", q: "What did Mrs. Gable leave on the desk?", a: "a book about local history" },
+                        { type: "multiple-choice", q: "What was Mrs. Gable's true intention?", a: "She was trying to help people find the stories they needed", options: ["She was trying to scare people away", "She was trying to clean up", "She was trying to find a book for herself", "She was trying to help people find the stories they needed"] },
+                        { type: "text", q: "What did Ms. Finch realize about the library?", a: "that it was a place where stories, even the silent ones, lived on" }
+                    ]
+                }
+            ]
+        };
+
+        let currentGrade = '';
+        let currentStoryIndex = -1;
+
+        // Function to check the security code
+        function checkCode() {
+            const userCode = document.getElementById('secret-code').value.trim();
+            const feedback = document.getElementById('login-feedback');
+            if (userCode === SECURITY_CODE) {
+                showView('home-view');
+            } else {
+                feedback.textContent = "Oops! That's not the right code. Try again!";
+            }
+        }
+
+        // Function to show a specific view and hide all others
+        function showView(viewId) {
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+        }
+
+        // Renders the list of stories for a selected grade
+        function renderStoryList(gradeId) {
+            currentGrade = gradeId;
+            showView('story-list-view');
+            document.getElementById('story-list-title').textContent = `Grade ${gradeId.replace('grade', '')} Stories`;
+            const storiesGrid = document.getElementById('stories-grid');
+            storiesGrid.innerHTML = ''; // Clear previous content
+
+            storiesData[gradeId].forEach((story, index) => {
+                const storyButton = document.createElement('button');
+                storyButton.className = 'btn-story bg-yellow-300 text-purple-700 p-6 rounded-2xl shadow-md text-lg font-bold flex items-center justify-center text-center';
+                storyButton.textContent = story.title;
+                storyButton.onclick = () => renderStory(index);
+                storiesGrid.appendChild(storyButton);
+            });
+        }
+
+        // Renders a specific story and its questions
+        function renderStory(storyIndex) {
+            currentStoryIndex = storyIndex;
+            showView('story-view');
+            const story = storiesData[currentGrade][storyIndex];
+
+            document.getElementById('story-title').textContent = story.title;
+            document.getElementById('story-text').textContent = story.text;
+
+            const quizQuestions = document.getElementById('quiz-questions');
+            quizQuestions.innerHTML = ''; // Clear previous questions
+
+            story.questions.forEach((q, index) => {
+                const questionContainer = document.createElement('div');
+                questionContainer.className = 'bg-yellow-50 p-4 rounded-xl shadow';
+                
+                let questionContent = '';
+                if (q.type === 'text') {
+                    // Render a text input for open-ended questions
+                    questionContent = `
+                        <p class="font-medium text-gray-800 mb-2">${index + 1}. ${q.q}</p>
+                        <input type="text" id="answer-${index}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Type your answer here">
+                    `;
+                } else if (q.type === 'multiple-choice') {
+                    // Render multiple-choice options with radio buttons
+                    const letters = ['A', 'B', 'C', 'D'];
+                    const optionsHtml = q.options.map((option, optIndex) => `
+                        <label class="block cursor-pointer">
+                            <input type="radio" name="question-${index}" value="${option.toLowerCase()}" class="mr-2">
+                            ${letters[optIndex]}. ${option}
+                        </label>
+                    `).join('');
+                    
+                    questionContent = `
+                        <p class="font-medium text-gray-800 mb-2">${index + 1}. ${q.q}</p>
+                        <div class="space-y-2 mt-2">
+                            ${optionsHtml}
+                        </div>
+                    `;
+                }
+                
+                questionContent += `<div id="feedback-${index}" class="mt-2 text-sm"></div>`;
+                questionContainer.innerHTML = questionContent;
+                quizQuestions.appendChild(questionContainer);
+            });
+        }
+
+        // Checks all answers for the current story
+        function checkAnswers() {
+            const story = storiesData[currentGrade][currentStoryIndex];
+            let allCorrect = true;
+
+            story.questions.forEach((q, index) => {
+                const feedbackElement = document.getElementById(`feedback-${index}`);
+                
+                let userAnswer = '';
+                if (q.type === 'text') {
+                    const inputElement = document.getElementById(`answer-${index}`);
+                    userAnswer = inputElement.value.trim().toLowerCase();
+                } else if (q.type === 'multiple-choice') {
+                    const selectedOption = document.querySelector(`input[name="question-${index}"]:checked`);
+                    if (selectedOption) {
+                        userAnswer = selectedOption.value;
+                    }
+                }
+                
+                const correctAnswer = q.a.toLowerCase();
+
+                if (userAnswer === correctAnswer) {
+                    feedbackElement.textContent = 'Correct! ✅';
+                    feedbackElement.className = 'mt-2 text-sm feedback-correct';
+                } else {
+                    feedbackElement.textContent = `Incorrect. The correct answer is: "${q.a}". ❌`;
+                    feedbackElement.className = 'mt-2 text-sm feedback-incorrect';
+                    allCorrect = false;
+                }
+            });
+
+            if (allCorrect) {
+                // Use a simple message box instead of alert()
+                const appContainer = document.getElementById('app-container');
+                const messageBox = document.createElement('div');
+                messageBox.className = 'fixed inset-0 flex items-center justify-center p-4 bg-gray-800 bg-opacity-50 z-50';
+                messageBox.innerHTML = `
+                    <div class="bg-white p-8 rounded-2xl text-center shadow-lg transform scale-100 transition-transform">
+                        <h4 class="text-2xl font-bold text-green-600 mb-4">Congratulations! 🎉</h4>
+                        <p class="text-gray-700 mb-6">You got all the answers correct!</p>
+                        <button onclick="this.parentNode.parentNode.remove()" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded-full">Awesome!</button>
+                    </div>
+                `;
+                appContainer.appendChild(messageBox);
+            }
+        }
+
+        // Initial render on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            showView('login-view');
+        });
+    </script>
+</body>
+</html>
